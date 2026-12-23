@@ -24,7 +24,7 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v5
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
       - uses: Swatinem/rust-cache@v2
       # Five machines, one spare among them, four partitions (each a Raft group), the fanout workload
       # (children and messages across partitions), and an operator moving replicas during faults.
@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
       - uses: Swatinem/rust-cache@v2
       - shell: bash
         run: cargo xtask raft --seeds 100000 --nodes 5 | tee -a "$GITHUB_STEP_SUMMARY"
