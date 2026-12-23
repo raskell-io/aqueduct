@@ -200,11 +200,9 @@ pub(crate) fn client_tls(
     use hyper_rustls::ConfigBuilderExt;
     use rustls::pki_types::pem::PemObject;
     use rustls::pki_types::{CertificateDer, PrivateKeyDer};
-    let builder = rustls::ClientConfig::builder_with_provider(Arc::new(
-        rustls::crypto::ring::default_provider(),
-    ))
-    .with_safe_default_protocol_versions()
-    .map_err(|e| e.to_string())?;
+    let builder = rustls::ClientConfig::builder_with_provider(crate::tls::ring_provider())
+        .with_safe_default_protocol_versions()
+        .map_err(|e| e.to_string())?;
     let Some(identity) = identity else {
         return Ok(builder
             .with_native_roots()

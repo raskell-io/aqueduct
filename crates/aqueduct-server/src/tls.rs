@@ -73,11 +73,9 @@ impl Tls {
         if certificates.is_empty() {
             return Err("no certificate found".into());
         }
-        let builder = rustls::ServerConfig::builder_with_provider(Arc::new(
-            rustls::crypto::ring::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()
-        .map_err(|e| e.to_string())?;
+        let builder = rustls::ServerConfig::builder_with_provider(ring_provider())
+            .with_safe_default_protocol_versions()
+            .map_err(|e| e.to_string())?;
         let builder = match clients {
             Some(verifier) => builder.with_client_cert_verifier(verifier),
             None => builder.with_no_client_auth(),
@@ -108,13 +106,20 @@ impl Tls {
         }
         let verifier = rustls::server::WebPkiClientVerifier::builder_with_provider(
             Arc::new(roots),
-            Arc::new(rustls::crypto::ring::default_provider()),
+            ring_provider(),
         )
         .allow_unauthenticated()
         .build()
         .map_err(|e| format!("the client CA: {e}"))?;
         Tls::build(self.certificates, self.key.clone_key(), Some(verifier))
     }
+}
+
+/// The `ring` provider. rustls 0.23.49 deprecates it for having no post-quantum key exchange;
+/// the alternative, aws-lc-rs, brings a C library into the build.
+#[allow(deprecated)]
+pub(crate) fn ring_provider() -> Arc<rustls::crypto::CryptoProvider> {
+    Arc::new(rustls::crypto::ring::default_provider())
 }
 
 /// What a connection may hold on to, while it is doing nothing useful.

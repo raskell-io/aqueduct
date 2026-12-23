@@ -9,6 +9,13 @@ use ureq::tls::{Certificate, RootCerts, TlsConfig, TlsProvider};
 
 use crate::{AiError, ModelError};
 
+/// The `ring` provider. rustls 0.23.49 deprecates it for having no post-quantum key exchange;
+/// the alternative, aws-lc-rs, brings a C library into the build.
+#[allow(deprecated)]
+fn ring_provider() -> Arc<rustls::crypto::CryptoProvider> {
+    Arc::new(rustls::crypto::ring::default_provider())
+}
+
 /// An HTTP agent that verifies servers against the operating system's root certificates.
 pub(crate) fn agent(timeout: Duration) -> Result<ureq::Agent, AiError> {
     let loaded = rustls_native_certs::load_native_certs();
@@ -28,7 +35,7 @@ pub(crate) fn agent(timeout: Duration) -> Result<ureq::Agent, AiError> {
         .collect();
     let tls = TlsConfig::builder()
         .provider(TlsProvider::Rustls)
-        .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
+        .unversioned_rustls_crypto_provider(ring_provider())
         .root_certs(RootCerts::new_with_certs(&roots))
         .build();
     Ok(ureq::Agent::config_builder()
