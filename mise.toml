@@ -2,7 +2,7 @@
 # https://mise.jdx.dev/
 #
 # The tasks are the project's gates, exactly as CI runs them: `mise run ci` locally is what a pull request
-# must pass. Rust itself comes from rust-toolchain.toml (stable, with rustfmt and clippy) through rustup;
+# must pass. Rust itself comes from rust-toolchain.toml (pinned, with rustfmt and clippy) through rustup;
 # the MSRV (1.90) is checked in CI.
 
 [tools]
