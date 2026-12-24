@@ -1,9 +1,8 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aqueduct-lockup-light.svg">
-    <img alt="aqueduct" src="docs/brand/aqueduct-lockup-dark.svg" width="480">
-  </picture>
-</h1>
+<p align="center">
+  <a href="https://github.com/raskell-io/aqueduct/blob/main/docs/README.md">
+    <img src=".github/assets/banner.png" alt="Aqueduct, a durable execution engine: agents write the steps, people approve them." width="100%">
+  </a>
+</p>
 
 <p align="center">
   <strong>A durable execution engine for procedures that agents write and people approve.</strong><br>
